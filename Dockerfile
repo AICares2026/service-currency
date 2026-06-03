@@ -54,4 +54,8 @@ COPY --from=builder /usr/local /usr/local
 
 EXPOSE ${CURRENCY_PORT}
 
+RUN addgroup -g 1001 appgroup && \
+    adduser -u 1001 -G appgroup -s /bin/sh -D appuser
+USER appuser
+
 ENTRYPOINT ["sh", "-c", "./usr/local/bin/currency ${CURRENCY_PORT}"]
