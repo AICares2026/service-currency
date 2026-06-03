@@ -29,3 +29,7 @@ COPY ./pb/demo.proto proto/demo.proto
 RUN mkdir -p build && cd build \
     && cmake ../genproto \
     && make -j$(nproc || sysctl -n hw.ncpu || echo 1) demo-proto
+
+RUN addgroup -g 1001 appgroup && \
+    adduser -u 1001 -G appgroup -s /bin/sh -D appuser
+USER appuser
