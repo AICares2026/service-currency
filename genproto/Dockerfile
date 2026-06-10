@@ -19,12 +19,18 @@ FROM docker.io/library/alpine:3.22.4@sha256:310c62b5e7ca5b08167e4384c68db0fd2905
 RUN apk update && \
     apk add git cmake make g++ grpc-dev protobuf-dev linux-headers
 
+RUN addgroup -S currency && adduser -S currency -G currency
+
 WORKDIR /currency
 
-COPY ./src/currency/genproto/CMakeLists.txt genproto/CMakeLists.txt
-COPY ./src/currency/proto/ proto/
+RUN chown currency:currency /currency
 
-COPY ./pb/demo.proto proto/demo.proto
+COPY --chown=currency:currency ./src/currency/genproto/CMakeLists.txt genproto/CMakeLists.txt
+COPY --chown=currency:currency ./src/currency/proto/ proto/
+
+COPY --chown=currency:currency ./pb/demo.proto proto/demo.proto
+
+USER currency
 
 RUN mkdir -p build && cd build \
     && cmake ../genproto \

@@ -3,30 +3,24 @@
 The Currency Service does the conversion from one currency to another.
 It is a C++ based service.
 
-## Building docker image
+## Building the Docker image
 
-To build the currency service, run the following from root directory
-of opentelemetry-demo
-
-```sh
-docker compose build currency
-```
-
-## Run the service
-
-Execute the below command to run the service.
+To build the currency service image, run the following from the root directory:
 
 ```sh
-docker compose up currency
+make build
 ```
 
-## Run the client
+This wraps `docker build -t <ECR_BASE>/currency:<IMAGE_TAG> .`.
+Override `IMAGE_TAG` or `ECR_REGISTRY` via environment variables as needed.
 
-currencyclient is a sample client which sends some request to currency
-service. To run the client, execute the below command.
+## Deploying the service
+
+The service is deployed to Kubernetes (EKS) via Helm. Authenticate, then deploy:
 
 ```sh
-docker exec -it <container_name> currencyclient 7000
+make push-deploy
 ```
 
-`7000` is port where currency listens to.
+This builds and pushes the image to ECR, then installs/upgrades the Helm chart.
+See the `Makefile` for individual targets (`build`, `push`, `deploy`, `undeploy`, `status`).
