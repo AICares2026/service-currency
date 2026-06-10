@@ -50,8 +50,12 @@ RUN mkdir -p build && cd build \
 
 FROM base AS release
 
+RUN addgroup -S currency && adduser -S currency -G currency
+
 COPY --from=builder /usr/local /usr/local
 
 EXPOSE ${CURRENCY_PORT}
+
+USER currency
 
 ENTRYPOINT ["sh", "-c", "./usr/local/bin/currency ${CURRENCY_PORT}"]
