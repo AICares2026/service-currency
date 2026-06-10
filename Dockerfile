@@ -50,7 +50,11 @@ RUN mkdir -p build && cd build \
 
 FROM base AS release
 
+RUN addgroup -S appuser && adduser -S appuser -G appuser
+
 COPY --from=builder /usr/local /usr/local
+
+USER appuser
 
 EXPOSE ${CURRENCY_PORT}
 
